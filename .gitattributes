@@ -1,0 +1,10 @@
+* text=auto
+*.sh text eol=lf
+*.lua text eol=lf
+*.md text eol=lf
+*.py text eol=lf
+*.pem text eol=lf
+*.tsv text eol=lf
+Makefile text eol=lf
+*.zip binary
+*.webp binary
