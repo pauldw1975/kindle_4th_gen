@@ -1,0 +1,13 @@
+#!/bin/sh
+
+if test "$global.model" = "Amazon Kindle D01200"; then
+    global.autoboot=abort
+    sleep 5
+    global.bootm.boot_atag=true
+    global.bootm.appendroot=false
+    armlinux_architecture=2955
+    armlinux_system_serial="$global.board.ocotp_serial"
+    global linux.bootargs.dyn.root="rdinit=/init mxc_epdc_fb.default_panel_hw_init=1 mxc_epdc_fb.default_update_mode=1 mxc_epdc_fb.waveform_to_use=built-in"
+    bootm -v /env/forecast.uImage
+    usbserial
+fi
